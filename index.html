@@ -6,7 +6,7 @@
 <title>Viaje del cliente</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Tablero de papel: fondo crema, tinta oscura, verde azulado para lo que se puede tocar */
@@ -165,7 +165,6 @@ button.paso{cursor:pointer}
 .logo-t{display:flex;align-items:center;gap:10px}
 .logo-t svg{width:46px;height:auto;flex:none;filter:drop-shadow(0 2px 3px #3f2a6a66)}
 .app{position:relative}
-.tablero{padding-top:8px}
 /* votacion: solo votar, sin escribir */
 .tablero.votando .forma{display:none}
 .tablero.votando .seccion.s-hace,.tablero.votando .seccion.s-magia{opacity:.5}
@@ -183,6 +182,45 @@ button.paso{cursor:pointer}
 .tarj-voto .tv-b{grid-column:2;grid-row:1/3;background:#fff;border:2px solid var(--rojo);color:var(--rojo);border-radius:99px;padding:8px 16px;font-weight:800;font-size:15px}
 .tarj-voto.mio{background:#fff;border-color:var(--rojo);box-shadow:0 0 0 4px #c2362b2a}
 .tarj-voto.mio .tv-b{background:var(--rojo);color:#fff}
+/* tablero de corcho */
+.barra-t{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px;padding:10px 12px}
+.aviso.hilando{background:#fff;border:2px solid #b3261e;color:#7a1712;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.aviso.hilando[hidden]{display:none}
+.corcho{position:relative;overflow:auto;height:min(74vh,780px);min-height:440px;border:12px solid #6b4423;border-radius:14px;box-shadow:inset 0 0 28px #0007,0 8px 20px #0005;background:#c28b52}
+.sizer{position:relative}
+.lienzo{position:absolute;left:0;top:0;width:2400px;height:1800px;transform-origin:0 0;background-color:#c9965d;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .30  0 0 0 0 .17  0 0 0 0 .06  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url%28%23n%29'/%3E%3Cg fill='%238a5a2b' opacity='.35'%3E%3Ccircle cx='30' cy='50' r='2'/%3E%3Ccircle cx='120' cy='20' r='1.6'/%3E%3Ccircle cx='200' cy='90' r='2.2'/%3E%3Ccircle cx='70' cy='170' r='1.8'/%3E%3Ccircle cx='180' cy='210' r='2'/%3E%3Ccircle cx='235' cy='160' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
+.hilos{position:absolute;left:0;top:0;pointer-events:none}
+.hilos .hdel{pointer-events:auto;cursor:pointer}
+.vacio-c{position:absolute;left:60px;top:60px;background:#fffdfbcc;border-radius:12px;padding:14px 18px;font-weight:700;font-size:20px;color:var(--suave);max-width:520px}
+.vacio-c[hidden]{display:none}
+.tarjeta{position:absolute;width:264px;background:#f8f4ea;border-radius:4px;padding:16px 12px 12px;box-shadow:0 8px 14px #0006,0 1px 0 #fff inset;display:flex;flex-direction:column;gap:8px;transform:rotate(var(--giro,0deg));z-index:2}
+.tarjeta.arrastra{box-shadow:0 18px 28px #0007;transform:rotate(0deg) scale(1.02)}
+.tarjeta.origen{outline:4px solid #b3261e;outline-offset:3px}
+.pin{position:absolute;left:50%;top:-8px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8d82,#c2362b 55%,#7a1712);box-shadow:0 4px 5px #0006;z-index:3}
+.cab{display:flex;align-items:center;gap:8px;cursor:grab;touch-action:none;user-select:none;padding:2px 0}
+.cab:active{cursor:grabbing}
+.tit{font-family:'Caveat',cursive;font-size:25px;font-weight:700;line-height:1;margin:0;color:#2b1f4a;overflow-wrap:anywhere}
+.tit-in{font-family:'Caveat',cursive;font-size:22px;font-weight:700;min-height:36px;padding:2px 8px}
+.num-t{flex:none;background:#2b1f4a;color:#fff;font-weight:800;font-size:13px;border-radius:99px;min-width:28px;height:28px;display:grid;place-items:center;padding:0 6px}
+.num-t[hidden]{display:none}
+.quien{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#5d5675}
+.acc{display:flex;gap:6px;flex-wrap:wrap}
+.ic{border:1px solid #c9bddd;background:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:4px 9px;min-height:28px}
+.ic[hidden]{display:none}
+.ic.x{color:var(--rojo)}
+.bl{display:flex;flex-direction:column;gap:5px;border-top:1px dashed #cdbf9f;padding-top:7px}
+.bl-h{align-self:flex-start;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:99px;padding:2px 9px}
+.bl-hace .bl-h{background:var(--hace)}.bl-dolor .bl-h{background:var(--dolor)}.bl-magia .bl-h{background:var(--magia)}
+.ns{display:flex;flex-direction:column;gap:5px}
+.stk{font-family:'Caveat',cursive;font-size:21px;line-height:1;padding:6px 9px;border-radius:3px;box-shadow:1px 2px 4px #0003;display:flex;justify-content:space-between;gap:6px;align-items:flex-start;animation:entra .3s ease-out}
+.stk.hace{background:var(--hace)}.stk.dolor{background:var(--dolor)}.stk.magia{background:var(--magia)}
+.stk .x{background:none;border:0;font-size:17px;line-height:1;color:#5b5240;padding:0 2px;min-height:20px;flex:none}
+.tarjeta .forma input{min-height:34px;padding:4px 8px;font-size:14px}
+.tarjeta .forma button{width:34px}
+.capa{display:none;position:absolute;inset:0;z-index:6;background:#b3261e22;border-radius:4px;cursor:pointer;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#7a1712}
+.corcho.conectando .capa{display:flex}
+.corcho.conectando .tarjeta.origen .capa{display:none}
+.corcho.conectando{cursor:pointer}
 </style>
 </head>
 <body>
@@ -229,7 +267,7 @@ button.paso{cursor:pointer}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
-const APP_VERSION='2026-12-10.3';
+const APP_VERSION='2026-12-10.5';
 
 /* ===== CONFIGURACIÓN: pega aquí la URL de tu Apps Script (termina en /exec) ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbyjqkpGQXQPFuyPtUo7T2Y-EmilaHyXyFg4CbvKmH-ly1WkeJeT87UdSmEu-lfFJxOo/exec';
@@ -238,24 +276,25 @@ function apiUrl(){try{const q=new URLSearchParams(location.search).get('api');if
 
 const FASES=[
   {id:'bienvenida',nom:'Bienvenida',min:5},
-  {id:'mapa',nom:'Mapa',min:17},
+  {id:'crear',nom:'Crear',min:10},
+  {id:'ordenar',nom:'Ordenar',min:10},
   {id:'curva',nom:'Curva',min:5},
   {id:'votacion',nom:'Votación',min:6},
-  {id:'ideas',nom:'Ideas',min:12},
-  {id:'eleccion',nom:'Elección',min:5},
-  {id:'compromisos',nom:'Compromisos',min:7},
-  {id:'cierre',nom:'Cierre',min:3}
+  {id:'ideas',nom:'Ideas',min:10},
+  {id:'eleccion',nom:'Elección',min:4},
+  {id:'compromisos',nom:'Compromisos',min:6},
+  {id:'cierre',nom:'Cierre',min:4}
 ];
 const AREAS={comercial:'Comercial',servicio:'Servicio al cliente',academico:'Académico',otra:'Otra área'};
 const TIPOS=[
-  {id:'hace',tit:'Lo que hace',ph:'Ej.: compara precios en redes'},
-  {id:'dolor',tit:'Se frustra',ph:'Ej.: no sabe por dónde empezar'},
-  {id:'magia',tit:'Se enamora',ph:'Ej.: recibe un mensaje personal'}
+  {id:'hace',tit:'Lo que hace',ph:'Lo que hace…'},
+  {id:'dolor',tit:'Se frustra',ph:'Se frustra cuando…'},
+  {id:'magia',tit:'Se enamora',ph:'Se enamora cuando…'}
 ];
 const VOTOS_DOLOR=3;
 
 const S={api:false,clave:null,owner:false,me:null,offset:0,mejorRtt:Infinity,offsetEn:0,loaded:false,conn:'cargando',
-  estado:null,part:new Map(),notas:[],ideas:[],emo:{medias:null,respondieron:0,mias:{}},votos:{n:{},i:{},misN:[],misI:{}},
+  estado:null,part:new Map(),pasos:[],hilos:[],pos:{},arr:null,conectando:null,zoom:(innerWidth<700?.45:innerWidth<1100?.6:.75),z:10,notas:[],ideas:[],emo:{medias:null,respondieron:0,mias:{}},votos:{n:{},i:{},misN:[],misI:{}},
   vistaKey:'',v:{},soloFacilitar:false};
 
 /* ---------- utilidades ---------- */
@@ -307,10 +346,12 @@ function aplicar(j){
   const d=j.datos||{};
   S.estado=d.estado&&typeof d.estado==='object'?d.estado:null;
   S.part=new Map(Object.entries(d.participantes||{}).filter(([,v])=>v&&typeof v==='object'));
+  S.pasos=Array.isArray(d.pasos)?d.pasos.map(p=>({id:p[0],autor:p[1],titulo:p[2],x:p[3],y:p[4],ts:p[5]})):[];
+  S.hilos=Array.isArray(d.hilos)?d.hilos.map(h=>({id:h[0],desde:h[1],hasta:h[2],autor:h[3]})):[];
   S.notas=Array.isArray(d.notas)?d.notas.map(n=>({id:n[0],autor:n[1],etapa:n[2],tipo:n[3],texto:n[4],ts:n[5]})):[];
   S.ideas=Array.isArray(d.ideas)?d.ideas.map(n=>({id:n[0],autor:n[1],foco:n[2],texto:n[3],ts:n[4]})):[];
   const em=d.emociones||{};
-  S.emo={medias:Array.isArray(em.medias)?em.medias:null,respondieron:num(em.respondieron,0),mias:em.mias&&typeof em.mias==='object'?em.mias:{}};
+  S.emo={medias:em.medias&&typeof em.medias==='object'&&!Array.isArray(em.medias)?em.medias:null,respondieron:num(em.respondieron,0),mias:em.mias&&typeof em.mias==='object'?em.mias:{}};
   const v=d.votos||{};
   S.votos={n:v.n||{},i:v.i||{},misN:Array.isArray(v.misN)?v.misN:[],misI:v.misI&&typeof v.misI==='object'?v.misI:{}};
   programar();
@@ -335,7 +376,6 @@ function est(){
   const fase=FASES.some(f=>f.id===e.fase)?e.fase:'bienvenida';
   return {
     fase,idx:FASES.findIndex(f=>f.id===fase),
-    etapas:Array.isArray(e.etapas)&&e.etapas.length?e.etapas.map(x=>String(x).slice(0,40)):['Etapa 1','Etapa 2','Etapa 3'],
     timerFin:typeof e.timerFin==='number'?e.timerFin:null,
     revelar:!!e.revelar,
     focos:Array.isArray(e.focos)?e.focos.filter(f=>f&&typeof f.nota==='string'):[],
@@ -371,7 +411,7 @@ function renderFac(){
   const e=est();
   const resp=S.emo.respondieron,np=S.part.size;
   const usados=Object.values(S.votos.n).reduce((a,b)=>a+b,0);
-  const sig=JSON.stringify([e.fase,e.revelar,np,S.notas.length,S.ideas.length,resp,usados,S.vistaKey]);
+  const sig=JSON.stringify([e.fase,e.revelar,np,S.pasos.length,S.hilos.length,S.notas.length,S.ideas.length,resp,usados,S.vistaKey]);
   if(f.dataset.sig===sig) return;
   f.dataset.sig=sig;
   const ant=FASES[e.idx-1],sig_=FASES[e.idx+1];
@@ -383,7 +423,7 @@ function renderFac(){
       el('button',{class:'btn',type:'button',text:'Reiniciar tiempo',onclick:()=>irAFase(e.fase)})),
     el('div',{class:'fila'},
       el('button',{class:'btn'+(e.revelar?'':' pri'),type:'button',text:e.revelar?'Ocultar la curva emocional':'Revelar la curva emocional',onclick:()=>enviarSilencioso({accion:'revelar',valor:!e.revelar})}),
-      el('span',{class:'suave',text:'Personas: '+np+' · Notas: '+S.notas.length+' · Calificaron la curva: '+resp+' · Votos de dolor: '+usados+' · Ideas: '+S.ideas.length})),
+      el('span',{class:'suave',text:'Personas: '+np+' · Tarjetas: '+S.pasos.length+' · Hilos: '+S.hilos.length+' · Notas: '+S.notas.length+' · Calificaron la curva: '+resp+' · Votos de dolor: '+usados+' · Ideas: '+S.ideas.length})),
     el('div',{class:'fila'},
       el('button',{class:'btn peligro chico',type:'button',text:'Reiniciar taller',onclick:()=>{if(confirm('¿Reiniciar el taller? Se borran notas, votos e ideas; las personas se quedan.'))enviarSilencioso({accion:'reiniciar',todo:false});}}),
       el('button',{class:'btn peligro chico',type:'button',text:'Vaciar todo',onclick:()=>{if(confirm('¿Borrar todo, incluidas las personas?'))enviarSilencioso({accion:'reiniciar',todo:true});}}))];
@@ -442,7 +482,7 @@ function render(){
   const e=est();
   switch(e.fase){
     case 'bienvenida':vistaBienvenida(e);break;
-    case 'mapa':vistaMapa(e);break;
+    case 'crear':case 'ordenar':vistaTablero(e);break;
     case 'votacion':vistaVotacion(e);break;
     case 'curva':vistaCurva(e);break;
     case 'ideas':case 'eleccion':case 'compromisos':vistaRetos(e);break;
@@ -479,103 +519,245 @@ function chipsPersonas(){
 }
 
 function vistaBienvenida(e){
-  montar('bienvenida'+S.owner,()=>{
+  montar('bienvenida',()=>{
     const v=S.v;
     v.equipo=el('div',{class:'fila'});
-    v.etapas=el('div',{class:'fila'});
-    const nodos=[
+    return el('div',{class:'estrecho'},
       el('div',{class:'card'},el('h2',{text:'Taller de cierre: el viaje del estudiante'}),
-        el('p',{text:'Ya jugamos, resolvimos retos y nos coordinamos. Hoy cerramos con una expedición: vamos a cruzar la selva del viaje del estudiante para encontrar el tesoro, que son las mejoras que más valor le darán. Miramos algo que nos une a las tres áreas: lo que vive un estudiante desde que oye hablar del programa hasta que decide renovar y recomendarlo.'}),
+        el('p',{text:'Ya jugamos, resolvimos retos y nos coordinamos. Hoy cerramos con una expedición: vamos a cruzar la selva del viaje del estudiante para encontrar el tesoro, que son las mejoras que más valor le darán.'}),
         el('div',{class:'consigna'},el('b',{text:'Nuestra persona de ejemplo (ficticia): '}),'Valentina, 27 años, médica general. Trabaja turnos y estudia de noche para entrar a residencia. Quiere un plan claro, no más material.')),
       el('div',{class:'card'},el('h3',{text:'Cómo vamos a trabajar (60 minutos)'}),
         el('ol',{style:'margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px'},
-          [['Armamos el mapa','17 min: cada quien aporta desde su área'],['Curva emocional','5 min: calificamos cómo se siente el estudiante'],['Momentos de la verdad','6 min: votamos los puntos de dolor que más pesan'],
-           ['Microinnovaciones','12 min: ideas para los 3 retos más votados'],['Elegimos la mejor idea','5 min'],['Compromisos','7 min: líder, primer paso y fecha'],['Cierre','3 min']].map(([a,b])=>el('li',null,el('b',{text:a+'. '}),b))),
+          [['Crear tarjetas','10 min: cada quien crea una tarjeta por cada paso en el que acompaña a Valentina, con lo que ella hace, lo que la frustra y lo que la enamora'],['Ordenar el mapa','10 min: entre todos movemos las tarjetas y las unimos con hilos, según el orden del viaje'],['Curva emocional','5 min: calificamos cómo se siente ella en cada paso'],['Momentos de la verdad','6 min: votamos los puntos de dolor que más pesan'],
+           ['Microinnovaciones','10 min: ideas para los 3 retos más votados'],['Elegimos la mejor idea','4 min'],['Compromisos','6 min: líder, primer paso y fecha'],['Cierre','4 min']].map(([a,b])=>el('li',null,el('b',{text:a+'. '}),b))),
         el('p',{class:'suave',text:'Reglas: una idea por nota, escribe desde lo que ves en tu trabajo, y nada de juzgar las notas de los demás.'})),
-      el('div',{class:'card'},el('h3',{text:'Etapas del viaje'}),v.etapas),
-      el('div',{class:'card'},el('h3',{text:'Ya estamos en el mapa'}),v.equipo)];
-    if(S.owner){
-      const ta=el('textarea',{'aria-label':'Etapas del viaje, una por línea'});
-      v.ta=ta;
-      nodos.splice(3,0,el('div',{class:'card fac'},el('h3',{text:'Editar etapas (solo facilitación)'}),el('p',{class:'suave',text:'Una etapa por línea, entre 3 y 8.'}),ta,
-        el('div',{class:'fila'},el('button',{class:'btn',type:'button',text:'Guardar etapas',onclick:()=>enviarSilencioso({accion:'etapas',lista:ta.value.split('\n').map(x=>x.trim()).filter(Boolean)}).then(()=>toast('Etapas guardadas.'))}))));
-    }
-    return el('div',{class:'estrecho'},nodos);
+      el('div',{class:'card'},el('h3',{text:'Ya estamos en el mapa'}),v.equipo));
   });
-  const v=S.v;
-  llenar(v.equipo,chipsPersonas());
-  llenar(v.etapas,e.etapas.map((t,i)=>el('span',{class:'chip'},(i+1)+'. '+t)));
-  if(v.ta) setLibre(v.ta,e.etapas.join('\n'));
+  llenar(S.v.equipo,chipsPersonas());
 }
 
-/* ----- mapa y votación ----- */
-function sigListas(arr){return arr.map(n=>n.id+':'+(S.votos.n[n.id]||0)+(S.votos.misN.includes(n.id)?'m':'')+(n.autor===S.me?'o':'')).join(',');}
-function notaEl(n,e){
-  const dolor=n.tipo==='dolor',votando=e.fase==='votacion'&&dolor;
-  const pie=el('div',{class:'pie'},el('span',{class:'dot '+areaDe(n.autor)}),el('span',{text:AREAS[areaDe(n.autor)]}),el('span',{class:'sp'}));
-  if(votando){
-    const mio=S.votos.misN.includes(n.id),c=S.votos.n[n.id]||0;
-    pie.append(el('button',{class:'voto',type:'button','aria-pressed':String(mio),'aria-label':(mio?'Quitar mi voto: ':'Votar: ')+n.texto,text:(mio?'Votado · ':'Votar · ')+c,onclick:()=>enviarSilencioso({accion:'votar',tipo:'n',target:n.id})}));
+/* ----- tablero de corcho ----- */
+const TW=2400,TH=1800,CW=264,CH=120;
+function posDe(p){
+  const o=S.pos[p.id];
+  if(o){
+    if(S.arr===p.id) return o;
+    if((o.x===p.x&&o.y===p.y)||Date.now()-o.t>5000) delete S.pos[p.id]; else return o;
   }
-  if(n.autor===S.me&&(e.fase==='mapa'||e.fase==='votacion')) pie.append(el('button',{class:'x',type:'button','aria-label':'Borrar mi nota',text:'×',onclick:()=>enviarSilencioso({accion:'nota',op:'del',nid:n.id})}));
-  else if(S.owner&&(e.fase==='mapa'||e.fase==='votacion')) pie.append(el('button',{class:'x',type:'button','aria-label':'Borrar nota',text:'×',onclick:()=>{if(confirm('¿Borrar esta nota?'))enviarSilencioso({accion:'nota',op:'del',nid:n.id});}}));
-  return el('div',{class:'nota '+n.tipo},el('p',{text:n.texto}),pie);
+  return {x:p.x,y:p.y};
 }
-function vistaMapa(e){
-  const key='mapa|'+e.etapas.join('|');
-  montar(key,()=>{
-    const v=S.v;v.listas={};v.badges=[];
-    v.info=el('div',{class:'info-mapa'});
+function ordenPasos(){
+  const ps=S.pasos.slice(),ids=new Set(ps.map(p=>p.id));
+  const hs=S.hilos.filter(h=>ids.has(h.desde)&&ids.has(h.hasta));
+  const conect=new Set();hs.forEach(h=>{conect.add(h.desde);conect.add(h.hasta);});
+  const indeg=new Map(),sal=new Map(),porId=new Map(ps.map(p=>[p.id,p]));
+  ps.forEach(p=>{indeg.set(p.id,0);sal.set(p.id,[]);});
+  hs.forEach(h=>{indeg.set(h.hasta,indeg.get(h.hasta)+1);sal.get(h.desde).push(h.hasta);});
+  const cmp=(a,b)=>a.x-b.x||a.y-b.y||a.ts-b.ts;
+  const cadena=ps.filter(p=>conect.has(p.id)).sort(cmp),salida=[],listo=new Set();
+  let cola=cadena.filter(p=>indeg.get(p.id)===0);
+  while(cola.length){
+    cola.sort(cmp);const p=cola.shift();salida.push(p);listo.add(p.id);
+    sal.get(p.id).forEach(t=>{indeg.set(t,indeg.get(t)-1);if(indeg.get(t)===0) cola.push(porId.get(t));});
+  }
+  cadena.forEach(p=>{if(!listo.has(p.id)) salida.push(p);});
+  const sueltas=ps.filter(p=>!conect.has(p.id)).sort(cmp);
+  return {lista:salida.concat(sueltas),nCadena:salida.length};
+}
+function tituloPaso(id){const p=S.pasos.find(x=>x.id===id);return p?p.titulo:'(tarjeta borrada)';}
+function giro(id){let h=0;for(let i=0;i<id.length;i++) h=(h*31+id.charCodeAt(i))|0;return ((Math.abs(h)%100)/100*2.4-1.2).toFixed(2);}
+function setZoom(z){
+  S.zoom=Math.max(.3,Math.min(1.2,Math.round(z*100)/100));
+  const v=S.v;if(!v.lienzo) return;
+  v.lienzo.style.transform='scale('+S.zoom+')';
+  v.sizer.style.width=Math.round(TW*S.zoom)+'px';v.sizer.style.height=Math.round(TH*S.zoom)+'px';
+}
+// Primer hueco libre del corcho (de izquierda a derecha y de arriba hacia abajo) para una tarjeta nueva.
+function lugarLibre(){
+  const v=S.v,H=420,rects=S.pasos.map(p=>{const q=posDe(p),r=v.cards&&v.cards.get(p.id);return {x:q.x,y:q.y,h:r?r.el.offsetHeight:H};});
+  // cada persona empieza a buscar en una columna distinta, para que dos personas creando a la vez no caigan en el mismo hueco
+  const cols=Math.floor((TW-CW-20-30)/290)+1,yo=Math.max(0,personas().findIndex(p=>p.id===S.me));
+  for(let y=100;y<=TH-CH-H+60;y+=60) for(let k=0;k<cols;k++){
+    const x=30+((k+yo*2)%cols)*290;
+    if(!rects.some(r=>x<r.x+CW+20&&x+CW+20>r.x&&y<r.y+r.h+20&&y+H>r.y)) return {x,y};
+  }
+  return {x:30+Math.round(Math.random()*400),y:100+Math.round(Math.random()*200)};
+}
+function iniciarHilo(id){S.conectando=S.conectando===id?null:id;programar();}
+function hacerHilo(destino){
+  const desde=S.conectando;S.conectando=null;programar();
+  if(desde&&desde!==destino) enviarSilencioso({accion:'hilo',op:'add',desde,hasta:destino});
+}
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&S.conectando){S.conectando=null;programar();}});
+
+function editarTitulo(r){
+  if(r.edit) return;
+  r.edit=true;
+  const inp=el('input',{type:'text',maxlength:'50',class:'tit-in','aria-label':'Nombre de la tarjeta'});
+  inp.value=r.p.titulo;
+  r.tit.replaceWith(inp);inp.focus();inp.select();
+  const fin=ok=>{
+    if(!r.edit) return;r.edit=false;
+    const t=inp.value.trim();inp.replaceWith(r.tit);
+    if(ok&&t&&t!==r.p.titulo){r.tit.textContent=t;enviarSilencioso({accion:'paso',op:'titulo',pid:r.p.id,titulo:t});}
+  };
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter') fin(true);if(ev.key==='Escape') fin(false);});
+  inp.addEventListener('blur',()=>fin(true));
+}
+
+function crearTarjeta(p){
+  const r={p,listas:{},edit:false};
+  r.num=el('span',{class:'num-t',hidden:true});
+  r.tit=el('h3',{class:'tit'});
+  r.quien=el('div',{class:'quien'});
+  r.cab=el('div',{class:'cab',title:'Arrastra para mover'},r.num,r.tit);
+  r.bUnir=el('button',{class:'ic',type:'button','aria-label':'Unir esta tarjeta con otra mediante un hilo',text:'Unir con hilo',onclick:()=>iniciarHilo(r.p.id)});
+  r.bEd=el('button',{class:'ic',type:'button',text:'Nombre',onclick:()=>editarTitulo(r)});
+  r.bX=el('button',{class:'ic x',type:'button','aria-label':'Borrar tarjeta',text:'Borrar',onclick:()=>{if(confirm('¿Borrar esta tarjeta con todas sus notas?'))enviarSilencioso({accion:'paso',op:'del',pid:r.p.id});}});
+  r.acc=el('div',{class:'acc'},r.bUnir,r.bEd,r.bX);
+  const bloques=TIPOS.map(t=>{
+    const lista=el('div',{class:'ns'});r.listas[t.id]={nodo:lista,sig:''};
+    const inp=el('input',{type:'text',maxlength:'140',placeholder:t.ph,'aria-label':t.tit+': nueva nota'});
+    const add=()=>{const tx=inp.value.trim();if(!tx) return inp.focus();inp.value='';inp.focus();
+      enviar({accion:'nota',op:'add',paso:r.p.id,tipo:t.id,texto:tx}).catch(er=>{inp.value=tx;errEscritura(er);});};
+    inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();add();}});
+    return el('div',{class:'bl bl-'+t.id},el('div',{class:'bl-h',text:t.tit}),lista,el('div',{class:'forma'},inp,el('button',{type:'button','aria-label':'Agregar: '+t.tit,text:'+',onclick:add})));
+  });
+  r.capa=el('div',{class:'capa',role:'button','aria-label':'Unir el hilo con esta tarjeta',onclick:()=>hacerHilo(r.p.id)},el('span',{text:'Unir aquí'}));
+  r.el=el('div',{class:'tarjeta',style:'--giro:'+giro(p.id)+'deg'},el('span',{class:'pin'}),r.cab,r.quien,r.acc,bloques,r.capa);
+  // arrastre desde la cabecera
+  r.cab.addEventListener('pointerdown',ev=>{
+    if(S.conectando||(ev.button!==undefined&&ev.button!==0)||ev.target.closest('input,button')) return;
+    ev.preventDefault();
+    try{r.cab.setPointerCapture(ev.pointerId);}catch(_){}
+    const q=posDe(r.p),sx=ev.clientX,sy=ev.clientY;let movido=false;
+    S.arr=r.p.id;r.el.style.zIndex=String(++S.z);r.el.classList.add('arrastra');
+    const mover=e2=>{
+      const dx=e2.clientX-sx,dy=e2.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>3) movido=true;
+      const x=Math.max(0,Math.min(TW-CW,Math.round(q.x+dx/S.zoom))),y=Math.max(0,Math.min(TH-CH,Math.round(q.y+dy/S.zoom)));
+      S.pos[r.p.id]={x,y,t:Date.now()};r.el.style.left=x+'px';r.el.style.top=y+'px';dibujarHilos();
+    };
+    const soltar=()=>{
+      r.cab.removeEventListener('pointermove',mover);r.cab.removeEventListener('pointerup',soltar);r.cab.removeEventListener('pointercancel',soltar);
+      S.arr=null;r.el.classList.remove('arrastra');
+      const o=S.pos[r.p.id];
+      if(movido&&o){o.t=Date.now();enviarSilencioso({accion:'paso',op:'mover',pid:r.p.id,x:o.x,y:o.y});}
+    };
+    r.cab.addEventListener('pointermove',mover);r.cab.addEventListener('pointerup',soltar);r.cab.addEventListener('pointercancel',soltar);
+  });
+  return r;
+}
+
+function notaStk(n){
+  const puedo=n.autor===S.me||S.owner;
+  return el('div',{class:'stk '+n.tipo},el('span',{text:n.texto}),
+    puedo?el('button',{class:'x',type:'button','aria-label':'Borrar nota',text:'×',onclick:()=>enviarSilencioso({accion:'nota',op:'del',nid:n.id})}):null);
+}
+function actualizarTarjeta(r,p,ord){
+  r.p=p;
+  const q=posDe(p);
+  if(S.arr!==p.id){r.el.style.left=q.x+'px';r.el.style.top=q.y+'px';}
+  if(!r.edit) r.tit.textContent=p.titulo;
+  llenar(r.quien,el('span',{class:'dot '+areaDe(p.autor)}),'Creó '+nombreDe(p.autor));
+  const idx=ord.lista.indexOf(p);
+  if(idx>=0&&idx<ord.nCadena){r.num.hidden=false;r.num.textContent=String(idx+1);}else r.num.hidden=true;
+  const dueño=p.autor===S.me||S.owner;
+  r.bEd.hidden=!dueño;r.bX.hidden=!dueño;
+  r.el.classList.toggle('origen',S.conectando===p.id);
+  TIPOS.forEach(t=>{
+    const ref=r.listas[t.id];
+    const ns=S.notas.filter(n=>n.etapa===p.id&&n.tipo===t.id).sort((a,b)=>a.ts-b.ts);
+    const sig=ns.map(n=>n.id+(n.autor===S.me||S.owner?'m':'')).join(',');
+    if(sig===ref.sig) return;
+    ref.sig=sig;llenar(ref.nodo,ns.map(notaStk));
+  });
+}
+function anclaPin(p){const q=posDe(p);return {x:q.x+CW/2,y:q.y+12};}
+function dibujarHilos(){
+  const v=S.v;if(!v.svg) return;
+  const por=new Map(S.pasos.map(p=>[p.id,p]));
+  let h='<defs></defs>';
+  S.hilos.forEach(hi=>{
+    const pa=por.get(hi.desde),pb=por.get(hi.hasta);if(!pa||!pb) return;
+    const a=anclaPin(pa),b=anclaPin(pb);
+    const c={x:(a.x+b.x)/2,y:Math.max(6,Math.min(a.y,b.y)-Math.min(120,50+Math.hypot(a.x-b.x,a.y-b.y)*.16))};
+    const d='M'+a.x+','+a.y+' Q'+c.x+','+c.y+' '+b.x+','+b.y;
+    const m={x:(a.x+2*c.x+b.x)/4,y:(a.y+2*c.y+b.y)/4};
+    const t=.86,px=(1-t)*(1-t)*a.x+2*(1-t)*t*c.x+t*t*b.x,py=(1-t)*(1-t)*a.y+2*(1-t)*t*c.y+t*t*b.y;
+    let tx=2*(1-t)*(c.x-a.x)+2*t*(b.x-c.x),ty=2*(1-t)*(c.y-a.y)+2*t*(b.y-c.y);const L=Math.hypot(tx,ty)||1;tx/=L;ty/=L;
+    const nx=-ty,ny=tx,pts=[[px+tx*14,py+ty*14],[px+nx*8,py+ny*8],[px-nx*8,py-ny*8]].map(z=>z[0].toFixed(1)+','+z[1].toFixed(1)).join(' ');
+    h+='<path d="'+d+'" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="5" transform="translate(3,4)" stroke-linecap="round"/>'
+      +'<path d="'+d+'" fill="none" stroke="#b3261e" stroke-width="4" stroke-linecap="round"/>'
+      +'<polygon points="'+pts+'" fill="#b3261e"/>'
+      +'<g class="hdel" data-h="'+hi.id+'" role="button" aria-label="Quitar este hilo"><circle cx="'+m.x.toFixed(1)+'" cy="'+m.y.toFixed(1)+'" r="13" fill="#fffdfb" stroke="#b3261e" stroke-width="2.5"/><text x="'+m.x.toFixed(1)+'" y="'+(m.y+6).toFixed(1)+'" text-anchor="middle" font-size="18" font-weight="800" fill="#b3261e">×</text></g>';
+  });
+  if(v.sigH===h) return;
+  v.sigH=h;v.svg.innerHTML=h;
+}
+
+function vistaTablero(e){
+  montar('tablero',()=>{
+    const v=S.v;v.cards=new Map();
     v.consigna=el('div',{class:'consigna'});
-    const cols=e.etapas.map((nom,i)=>{
-      const badge=el('span',{class:'animo',hidden:true});v.badges.push(badge);
-      const secciones=TIPOS.map(t=>{
-        const lista=el('div',{class:'lista-n'});v.listas[i+'|'+t.id]={nodo:lista,sig:''};
-        const inp=el('input',{type:'text',maxlength:'140',placeholder:t.ph,'aria-label':t.tit+' en '+nom});
-        const enviarNota=()=>{const tx=inp.value.trim();if(!tx) return inp.focus();inp.value='';inp.focus();
-          enviar({accion:'nota',op:'add',etapa:i,tipo:t.id,texto:tx}).catch(er=>{inp.value=tx;errEscritura(er);});};
-        inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();enviarNota();}});
-        return el('div',{class:'seccion s-'+t.id},el('h3',{text:t.tit}),lista,el('div',{class:'forma'},inp,el('button',{type:'button','aria-label':'Agregar nota: '+t.tit,text:'+',onclick:enviarNota})));
-      });
-      return el('div',{class:'col'},el('div',{class:'col-h'},el('span',{class:'num',text:String(i+1)}),el('span',{class:'nom',text:nom}),badge),secciones);
-    });
+    v.info=el('div',{class:'info-mapa'});
+    v.aviso=el('div',{class:'aviso hilando',hidden:true});
+    const nombre=el('input',{type:'text',maxlength:'50',placeholder:'Un paso del viaje. Ej.: Responde dudas por WhatsApp','aria-label':'Nombre de la nueva tarjeta',style:'flex:1;min-width:200px;width:auto'});
+    const crear=()=>{
+      const t=nombre.value.trim();if(!t) return nombre.focus();
+      const {x,y}=lugarLibre();S.verNueva=true;
+      nombre.value='';nombre.focus();
+      enviar({accion:'paso',op:'add',titulo:t,x,y}).catch(er=>{nombre.value=t;errEscritura(er);});
+    };
+    nombre.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();crear();}});
+    v.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    v.svg.setAttribute('class','hilos');v.svg.setAttribute('width',TW);v.svg.setAttribute('height',TH);v.svg.setAttribute('viewBox','0 0 '+TW+' '+TH);
+    v.svg.addEventListener('click',ev=>{const g=ev.target.closest&&ev.target.closest('.hdel');if(g) enviarSilencioso({accion:'hilo',op:'del',hid:g.dataset.h});});
+    v.lienzo=el('div',{class:'lienzo'},v.svg);
+    v.sizer=el('div',{class:'sizer'},v.lienzo);
+    v.corcho=el('div',{class:'corcho'},v.sizer);
+    v.vacio=el('div',{class:'vacio-c',hidden:true,text:'Todavía no hay tarjetas. Crea la primera con el nombre de un paso del viaje.'});
+    v.lienzo.append(v.vacio);
+    setTimeout(()=>setZoom(S.zoom),0);
     return el('div',null,
-      el('div',{style:'display:flex;flex-direction:column;gap:10px'},v.consigna,v.info),
-      v.tablero=el('div',{class:'tablero'},cols));
+      el('div',{style:'display:flex;flex-direction:column;gap:10px;margin-bottom:10px'},v.consigna,v.info),
+      el('div',{class:'card barra-t'},
+        el('div',{class:'fila',style:'flex:1;min-width:260px'},nombre,el('button',{class:'btn pri',type:'button',text:'Crear tarjeta',onclick:crear})),
+        el('div',{class:'fila'},el('span',{class:'suave',text:'Zoom'}),
+          el('button',{class:'btn chico',type:'button','aria-label':'Alejar',text:'−',onclick:()=>setZoom(S.zoom-.15)}),
+          el('button',{class:'btn chico',type:'button','aria-label':'Acercar',text:'+',onclick:()=>setZoom(S.zoom+.15)}),
+          el('button',{class:'btn chico',type:'button',text:'Ver todo',onclick:()=>setZoom(Math.min(1,v.corcho.clientWidth/TW))}))),
+      v.aviso,v.corcho);
   });
   const v=S.v;
-  // consigna e información
-  const votando=e.fase==='votacion';
-  v.tablero.classList.toggle('votando',votando);
-  const quedan=VOTOS_DOLOR-S.votos.misN.length;
-  llenar(v.consigna,votando?[el('b',{text:'Momentos de la verdad: '}),'vota por los '+VOTOS_DOLOR+' puntos de dolor (notas coral, las demás quedan al fondo) que más hay que resolver. Aquí ya no se escribe: solo se vota. Tus votos son anónimos y puedes quitarlos o cambiarlos.']
-    :[el('b',{text:'Armemos el mapa: '}),'piensa en Valentina. En cada etapa escribe, desde tu área, lo que hace, dónde se frustra y qué la enamora. Una idea por nota.']);
-  const mias=S.notas.filter(n=>n.autor===S.me).length;
+  const ord=ordenPasos();
+  llenar(v.consigna,e.fase==='crear'
+    ?[el('b',{text:'Crea tus tarjetas: '}),'cada tarjeta es un paso en el que tú acompañas a Valentina. Ponle nombre y llénala con lo que ella hace, lo que la frustra y lo que la enamora. También puedes sumar notas a las tarjetas de otras personas.']
+    :[el('b',{text:'Ordenemos el viaje: '}),'arrastren las tarjetas (desde su título) de izquierda a derecha según el orden real, y únanlas con hilos: toca «Unir con hilo» en una tarjeta y luego toca la que sigue. El número de cada tarjeta sale del orden de los hilos.']);
+  const mias=S.pasos.filter(p=>p.autor===S.me).length;
   llenar(v.info,
     sentado()?el('span',{class:'chip'},el('span',{class:'dot '+yoArea()}),'Escribes como: '+AREAS[yoArea()]):null,
-    el('span',{class:'chip',text:'Tus notas: '+mias}),
-    votando?el('span',{class:'chip',style:'border-color:var(--rojo);color:var(--rojo)',text:'Te quedan '+quedan+' de '+VOTOS_DOLOR+' votos'}):null,
+    el('span',{class:'chip',text:'Tus tarjetas: '+mias}),el('span',{class:'chip',text:'Tarjetas: '+S.pasos.length}),el('span',{class:'chip',text:'Hilos: '+S.hilos.length}),
     el('div',{class:'leyenda'},TIPOS.map(t=>el('span',{class:'ley '+t.id,text:t.tit}))));
-  // listas
-  e.etapas.forEach((_,i)=>TIPOS.forEach(t=>{
-    const ref=v.listas[i+'|'+t.id];if(!ref) return;
-    const notas=S.notas.filter(n=>n.etapa===i&&n.tipo===t.id).sort((a,b)=>a.ts-b.ts);
-    const sig=e.fase+'|'+sigListas(notas);
-    if(sig===ref.sig) return;
-    ref.sig=sig;
-    llenar(ref.nodo,notas.map(n=>notaEl(n,e)));
-  }));
-  // ánimo promedio por etapa (cuando facilitación lo revela)
-  v.badges.forEach((b,i)=>{
-    const m=S.emo.medias&&S.emo.medias[i];
-    if(m==null){b.hidden=true;return;}
-    b.hidden=false;b.textContent='Ánimo '+coma(m);b.style.background=colorAnimo(m);
+  v.corcho.classList.toggle('conectando',!!S.conectando);
+  v.aviso.hidden=!S.conectando;
+  if(S.conectando) llenar(v.aviso,'Unir desde «'+tituloPaso(S.conectando)+'»: toca la tarjeta que sigue en el viaje. ',el('button',{class:'btn chico',type:'button',text:'Cancelar',onclick:()=>{S.conectando=null;programar();}}));
+  // tarjetas
+  const ids=new Set(S.pasos.map(p=>p.id));
+  for(const [id,r] of [...v.cards]) if(!ids.has(id)){r.el.remove();v.cards.delete(id);}
+  S.pasos.forEach(p=>{
+    let r=v.cards.get(p.id);
+    let nueva=false;
+    if(!r){r=crearTarjeta(p);v.cards.set(p.id,r);v.lienzo.append(r.el);nueva=true;}
+    actualizarTarjeta(r,p,ord);
+    if(nueva&&S.verNueva&&p.autor===S.me){S.verNueva=false;v.corcho.scrollTo({left:Math.max(0,p.x*S.zoom-30),top:Math.max(0,p.y*S.zoom-30)});}
   });
+  v.vacio.hidden=S.pasos.length>0;
+  dibujarHilos();
 }
 
 /* ----- votación: pantalla propia, un solo gesto ----- */
 function vistaVotacion(e){
-  montar('votacion|'+e.etapas.join('|'),()=>{
+  montar('votacion',()=>{
     const v=S.v;
     v.fichas=el('div',{class:'fichas'});v.lista=el('div',{class:'cierre-g'});v.sig='';
     return el('div',{class:'estrecho'},
@@ -588,15 +770,16 @@ function vistaVotacion(e){
   const usados=S.votos.misN.length;
   llenar(v.fichas,Array.from({length:VOTOS_DOLOR},(_,i)=>el('span',{class:'ficha'+(i<usados?' usada':''),text:i<usados?'Votado':'Libre'})),
     el('b',{class:'quedan',text:usados>=VOTOS_DOLOR?'Ya usaste tus votos':'Te quedan '+(VOTOS_DOLOR-usados)}));
-  const dolor=S.notas.filter(n=>n.tipo==='dolor').sort((a,b)=>a.etapa-b.etapa||a.ts-b.ts);
+  const dolor=S.notas.filter(n=>n.tipo==='dolor').sort((a,b)=>a.ts-b.ts);
+  const ord=ordenPasos();
   const sig=dolor.map(n=>n.id+':'+(S.votos.misN.includes(n.id)?'m':'')+(S.owner?(S.votos.n[n.id]||0):'')+':'+usados).join(',');
   if(sig===v.sig) return;
   v.sig=sig;
-  if(!dolor.length){llenar(v.lista,el('div',{class:'vacio',text:'Todavía no hay puntos de dolor. Vuelve al paso Mapa y agrega notas en "Se frustra".'}));return;}
+  if(!dolor.length){llenar(v.lista,el('div',{class:'vacio',text:'Todavía no hay puntos de dolor. Vuelve al paso Crear y agrega notas en "Se frustra".'}));return;}
   const grupos=[];
-  e.etapas.forEach((nom,i)=>{
-    const ns=dolor.filter(n=>n.etapa===i);if(!ns.length) return;
-    grupos.push(el('div',{class:'card'},el('h3',{text:(i+1)+'. '+nom}),ns.map(n=>{
+  ord.lista.forEach((p,i)=>{
+    const ns=dolor.filter(n=>n.etapa===p.id);if(!ns.length) return;
+    grupos.push(el('div',{class:'card'},el('h3',{text:(i<ord.nCadena?(i+1)+'. ':'')+p.titulo}),ns.map(n=>{
       const mio=S.votos.misN.includes(n.id);
       return el('button',{class:'tarj-voto'+(mio?' mio':''),type:'button','aria-pressed':String(mio),
         onclick:()=>enviarSilencioso({accion:'votar',tipo:'n',target:n.id})},
@@ -610,48 +793,54 @@ function vistaVotacion(e){
 
 /* ----- curva emocional ----- */
 function curvaSvg(medias,etapas){
-  const W=640,H=250,pl=34,pr=16,pt=28,pb=30,n=etapas.length;
+  const W=Math.max(640,etapas.length*70),H=250,pl=34,pr=16,pt=28,pb=30,n=etapas.length;
   const x=i=>pl+(n===1?.5:i/(n-1))*(W-pl-pr),y=val=>pt+(5-val)/4*(H-pt-pb);
-  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Curva emocional promedio por etapa">';
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Curva emocional promedio por paso">';
   s+='<rect x="'+pl+'" y="'+y(5)+'" width="'+(W-pl-pr)+'" height="'+(y(3.4)-y(5))+'" fill="#b5ead7" opacity=".55"/>';
   s+='<rect x="'+pl+'" y="'+y(3.4)+'" width="'+(W-pl-pr)+'" height="'+(y(2.4)-y(3.4))+'" fill="#ffdac1" opacity=".55"/>';
   s+='<rect x="'+pl+'" y="'+y(2.4)+'" width="'+(W-pl-pr)+'" height="'+(y(1)-y(2.4))+'" fill="#ffb7b2" opacity=".55"/>';
-  for(let g=1;g<=5;g++) s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#c9bb9a" stroke-dasharray="3 4"/><text x="'+(pl-8)+'" y="'+(y(g)+4)+'" text-anchor="end" font-size="12" fill="#667085">'+g+'</text>';
+  for(let g=1;g<=5;g++) s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#c9bddd" stroke-dasharray="3 4"/><text x="'+(pl-8)+'" y="'+(y(g)+4)+'" text-anchor="end" font-size="12" fill="#5d5675">'+g+'</text>';
   const pts=medias.map((m,i)=>m==null?null:[x(i),y(m),m]);
   const validos=pts.filter(Boolean);
   if(validos.length>1) s+='<polyline fill="none" stroke="#2b1f4a" stroke-width="2.5" stroke-linejoin="round" points="'+validos.map(p=>p[0]+','+p[1]).join(' ')+'"/>';
   pts.forEach((p,i)=>{
-    s+='<text x="'+x(i)+'" y="'+(H-9)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#667085">'+(i+1)+'</text>';
+    s+='<text x="'+x(i)+'" y="'+(H-9)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#5d5675">'+(i+1)+'</text>';
     if(p) s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="'+colorAnimo(p[2])+'" stroke="#fff" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(p[1]-14)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1f4a">'+coma(p[2])+'</text>';
   });
   return s+'</svg>';
 }
-function graficaNodo(e){
-  const med=S.emo.medias;
-  if(!med||!med.some(m=>m!=null)) return el('div',{class:'vacio',text:'La curva se mostrará cuando facilitación la revele.'});
-  const cont=el('div',{class:'grafica'});cont.innerHTML=curvaSvg(med,e.etapas);
+function datosCurva(){
+  const o=ordenPasos(),med=S.emo.medias;
+  return {pasos:o.lista,nCadena:o.nCadena,hay:!!med,med:o.lista.map(p=>med&&med[p.id]!=null?med[p.id]:null)};
+}
+function graficaNodo(){
+  const d=datosCurva();
+  if(!d.hay||!d.med.some(m=>m!=null)) return el('div',{class:'vacio',text:'La curva se mostrará cuando facilitación la revele.'});
+  const cont=el('div',{class:'grafica',style:'overflow-x:auto'});cont.innerHTML=curvaSvg(d.med,d.pasos.map(p=>p.titulo));
   return el('div',{style:'display:flex;flex-direction:column;gap:10px'},cont,
-    el('div',{class:'tabla-c'},e.etapas.map((t,i)=>el('div',null,el('span',{text:(i+1)+'. '+t}),el('b',{text:med[i]==null?'—':coma(med[i])})))));
+    el('div',{class:'tabla-c'},d.pasos.map((p,i)=>el('div',null,el('span',{text:(i+1)+'. '+p.titulo}),el('b',{text:d.med[i]==null?'—':coma(d.med[i])})))));
 }
 function vistaCurva(e){
-  montar('curva|'+e.etapas.join('|'),()=>{
+  const ord=ordenPasos();
+  montar('curva|'+ord.lista.map(p=>p.id).join(','),()=>{
     const v=S.v;v.filas=[];
-    const filas=e.etapas.map((nom,i)=>{
-      const bs=[1,2,3,4,5].map(n=>el('button',{type:'button','data-v':String(n),'aria-pressed':'false',text:String(n),'aria-label':nom+': '+n,onclick:()=>{S.emo.mias[i]=n;programar();enviarSilencioso({accion:'emocion',etapa:i,valor:n});}}));
-      v.filas.push(bs);
-      return el('div',{class:'escala-f'},el('b',{text:(i+1)+'. '+nom}),el('div',{class:'cinco'},bs),el('div',{class:'extremos'},el('span',{text:'1 · Muy mal'}),el('span',{text:'5 · Muy bien'})));
+    if(!ord.lista.length) return el('div',{class:'estrecho'},el('div',{class:'vacio',text:'No hay tarjetas en el mapa. Vuelve al paso Crear.'}));
+    const filas=ord.lista.map((p,i)=>{
+      const bs=[1,2,3,4,5].map(n=>el('button',{type:'button','data-v':String(n),'aria-pressed':'false',text:String(n),'aria-label':p.titulo+': '+n,onclick:()=>{S.emo.mias[p.id]=n;programar();enviarSilencioso({accion:'emocion',paso:p.id,valor:n});}}));
+      v.filas.push([p.id,bs]);
+      return el('div',{class:'escala-f'},el('b',{text:(i+1)+'. '+p.titulo}),el('div',{class:'cinco'},bs),el('div',{class:'extremos'},el('span',{text:'1 · Muy mal'}),el('span',{text:'5 · Muy bien'})));
     });
     v.estado=el('p',{class:'suave'});v.grafica=el('div');
     return el('div',{class:'estrecho'},
-      el('div',{class:'consigna'},el('b',{text:'¿Cómo se siente Valentina en cada etapa? '}),'Califica de 1 (muy mal) a 5 (muy bien). Tu calificación es anónima; facilitación revelará el promedio del equipo.'),
+      el('div',{class:'consigna'},el('b',{text:'¿Cómo se siente Valentina en cada paso? '}),'Califica de 1 (muy mal) a 5 (muy bien). Tu calificación es anónima; facilitación revelará el promedio del equipo.'),
       el('div',{class:'escala'},filas),v.estado,el('div',{class:'card'},el('h3',{text:'Curva emocional del equipo'}),v.grafica));
   });
-  const v=S.v;
-  v.filas.forEach((bs,i)=>bs.forEach(b=>b.setAttribute('aria-pressed',String(S.emo.mias[i]===Number(b.dataset.v)))));
-  const hechas=e.etapas.filter((_,i)=>S.emo.mias[i]).length;
-  v.estado.textContent='Has calificado '+hechas+' de '+e.etapas.length+' etapas. En total, '+S.emo.respondieron+' de '+S.part.size+' personas ya empezaron.';
+  const v=S.v;if(!v.filas) return;
+  v.filas.forEach(([id,bs])=>bs.forEach(b=>b.setAttribute('aria-pressed',String(S.emo.mias[id]===Number(b.dataset.v)))));
+  const hechas=ord.lista.filter(p=>S.emo.mias[p.id]).length;
+  v.estado.textContent='Has calificado '+hechas+' de '+ord.lista.length+' pasos. En total, '+S.emo.respondieron+' de '+S.part.size+' personas ya empezaron.';
   const sig=JSON.stringify(S.emo.medias);
-  if(v.sigG!==sig){v.sigG=sig;llenar(v.grafica,graficaNodo(e));}
+  if(v.sigG!==sig){v.sigG=sig;llenar(v.grafica,graficaNodo());}
 }
 
 /* ----- retos: ideas, elección y compromisos ----- */
@@ -667,9 +856,9 @@ function vistaRetos(e){
     }[e.fase];
     if(!e.focos.length) return el('div',{class:'estrecho'},el('div',{class:'consigna'},consigna),el('div',{class:'vacio',text:'Todavía no hay retos. Vuelve al paso de votación y marca al menos un punto de dolor.'}));
     const tarjetas=e.focos.map((f,idx)=>{
-      const nota=notaPorId(f.nota)||{texto:'(nota borrada)',etapa:0};
+      const nota=notaPorId(f.nota)||{texto:'(nota borrada)',etapa:''};
       const ref={};v.focos[f.nota]=ref;
-      const partes=[el('div',{class:'meta-r',text:'Reto '+(idx+1)+' · Etapa '+(nota.etapa+1)+': '+(e.etapas[nota.etapa]||'')}),el('div',{class:'cita',text:nota.texto})];
+      const partes=[el('div',{class:'meta-r',text:'Reto '+(idx+1)+' · Paso: '+tituloPaso(nota.etapa)}),el('div',{class:'cita',text:nota.texto})];
       if(e.fase==='ideas'||e.fase==='eleccion'){
         const q=el('input',{type:'text',maxlength:'140',placeholder:'¿Cómo podríamos…?','aria-label':'Pregunta del reto '+(idx+1),readOnly:e.fase!=='ideas'});
         ref.q=q;
@@ -744,14 +933,14 @@ function vistaRetos(e){
 
 /* ----- cierre ----- */
 function textoResumen(e){
-  const med=S.emo.medias;
+  const d=datosCurva();
   const l=['Viaje del cliente · Taller de cierre'];
-  if(med&&med.some(m=>m!=null)){l.push('','Curva emocional (1 a 5):');e.etapas.forEach((t,i)=>l.push('  '+(i+1)+'. '+t+': '+(med[i]==null?'sin datos':coma(med[i]))));}
+  if(d.hay&&d.med.some(m=>m!=null)){l.push('','Curva emocional (1 a 5), en el orden del viaje:');d.pasos.forEach((p,i)=>l.push('  '+(i+1)+'. '+p.titulo+': '+(d.med[i]==null?'sin datos':coma(d.med[i]))));}
   l.push('','Retos y compromisos:');
   if(!e.focos.length) l.push('  (sin retos)');
   e.focos.forEach((f,i)=>{
-    const n=notaPorId(f.nota)||{texto:'',etapa:0},c=e.compromisos[f.nota]||{};
-    l.push((i+1)+') Reto (etapa '+(n.etapa+1)+' · '+(e.etapas[n.etapa]||'')+'): '+n.texto);
+    const n=notaPorId(f.nota)||{texto:'',etapa:''},c=e.compromisos[f.nota]||{};
+    l.push((i+1)+') Reto (paso: '+tituloPaso(n.etapa)+'): '+n.texto);
     if(f.q) l.push('   ¿Cómo podríamos…? '+f.q);
     l.push('   Idea elegida: '+(f.g?f.g.texto:'(sin idea)'));
     l.push('   Líder: '+(c.lider||'por definir')+' · Primer paso: '+(c.paso||'por definir')+' · Fecha: '+(c.fecha||'por definir'));
@@ -769,20 +958,20 @@ function vistaCierre(e){
       el('div',{class:'card'},el('h3',{text:'Retos y compromisos'}),v.retos,el('div',{class:'fila'},el('button',{class:'btn pri',type:'button',text:'Copiar resumen',onclick:copiar}))));
   });
   const v=S.v;
-  const porArea={};S.notas.forEach(n=>{const a=areaDe(n.autor);porArea[a]=(porArea[a]||0)+1;});
-  const med=S.emo.medias;let menor=null;
-  if(med) med.forEach((m,i)=>{if(m!=null&&(menor==null||m<med[menor])) menor=i;});
+  const dc=datosCurva(),med=dc.med;let menor=null;
+  med.forEach((m,i)=>{if(m!=null&&(menor==null||m<med[menor])) menor=i;});
   llenar(v.cifras,
     el('div',{class:'cifra'},el('b',{text:String(S.part.size)}),el('span',{text:'personas'})),
+    el('div',{class:'cifra'},el('b',{text:String(S.pasos.length)}),el('span',{text:'tarjetas de pasos'})),
     el('div',{class:'cifra'},el('b',{text:String(S.notas.length)}),el('span',{text:'notas en el mapa'})),
     el('div',{class:'cifra'},el('b',{text:String(S.ideas.length)}),el('span',{text:'ideas propuestas'})),
-    menor!=null?el('div',{class:'cifra'},el('b',{text:coma(med[menor])}),el('span',{text:'ánimo más bajo: etapa '+(menor+1)})):null);
-  const sigG=JSON.stringify(med);
-  if(v.sigG!==sigG){v.sigG=sigG;llenar(v.grafica,graficaNodo(e));}
+    menor!=null?el('div',{class:'cifra'},el('b',{text:coma(med[menor])}),el('span',{text:'ánimo más bajo: '+dc.pasos[menor].titulo})):null);
+  const sigG=JSON.stringify([S.emo.medias,dc.pasos.map(p=>p.id)]);
+  if(v.sigG!==sigG){v.sigG=sigG;llenar(v.grafica,graficaNodo());}
   llenar(v.retos,e.focos.length?e.focos.map((f,i)=>{
-    const n=notaPorId(f.nota)||{texto:'',etapa:0},c=e.compromisos[f.nota]||{};
+    const n=notaPorId(f.nota)||{texto:'',etapa:''},c=e.compromisos[f.nota]||{};
     return el('div',{class:'card reto'},
-      el('div',{class:'meta-r',text:'Reto '+(i+1)+' · Etapa '+(n.etapa+1)+': '+(e.etapas[n.etapa]||'')}),
+      el('div',{class:'meta-r',text:'Reto '+(i+1)+' · Paso: '+tituloPaso(n.etapa)}),
       el('div',{class:'cita',text:n.texto}),
       f.g?el('div',{class:'ganadora',text:'Idea elegida: '+f.g.texto}):el('div',{class:'vacio',text:'Sin idea elegida'}),
       el('p',{text:'Líder: '+(c.lider||'por definir')+' · Primer paso: '+(c.paso||'por definir')+' · Fecha: '+(c.fecha||'por definir')}));

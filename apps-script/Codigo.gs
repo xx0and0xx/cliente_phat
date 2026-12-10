@@ -11,15 +11,18 @@ const CLAVE_FACILITADOR = 'cambia-esta-clave';
 const HOJAS = {
   estado:        { nombre: 'Estado',        columnas: ['clave', 'valor_json'] },
   participantes: { nombre: 'Participantes', columnas: ['id', 'nombre', 'area', 'orden'] },
-  notas:         { nombre: 'Notas',         columnas: ['id', 'autor', 'etapa', 'tipo', 'texto', 'ts'] },
-  emociones:     { nombre: 'Emociones',     columnas: ['clave', 'autor', 'etapa', 'valor'] },
+  pasos:         { nombre: 'Pasos',         columnas: ['id', 'autor', 'titulo', 'x', 'y', 'ts'] },
+  hilos:         { nombre: 'Hilos',         columnas: ['id', 'desde', 'hasta', 'autor', 'ts'] },
+  notas:         { nombre: 'Notas',         columnas: ['id', 'autor', 'paso', 'tipo', 'texto', 'ts'] },
+  emociones:     { nombre: 'Emociones',     columnas: ['clave', 'autor', 'paso', 'valor'] },
   votos:         { nombre: 'Votos',         columnas: ['clave', 'autor', 'tipo', 'target', 'grupo'] },
   ideas:         { nombre: 'Ideas',         columnas: ['id', 'autor', 'foco', 'texto', 'ts'] }
 };
 const CACHE_KEY = 'viaje-snap';
-const FASES = ['bienvenida', 'mapa', 'curva', 'votacion', 'ideas', 'eleccion', 'compromisos', 'cierre'];
-const MINUTOS = { bienvenida: 5, mapa: 17, curva: 5, votacion: 6, ideas: 12, eleccion: 5, compromisos: 7, cierre: 3 };
-const ETAPAS_BASE = ['Conoce el programa', 'Decide y compra', 'Onboarding', 'Estudia y practica', 'Pide ayuda', 'Renueva y recomienda'];
+const FASES = ['bienvenida', 'crear', 'ordenar', 'curva', 'votacion', 'ideas', 'eleccion', 'compromisos', 'cierre'];
+const MINUTOS = { bienvenida: 5, crear: 10, ordenar: 10, curva: 5, votacion: 6, ideas: 10, eleccion: 4, compromisos: 6, cierre: 4 };
+const TABLERO = { ancho: 2400, alto: 1800 };   // tamaño del tablero de corcho
+const MAX_PASOS = 40, MAX_PASOS_POR_PERSONA = 8, MAX_HILOS = 80;
 const AREAS = ['comercial', 'servicio', 'academico', 'otra'];
 const TIPOS = ['hace', 'dolor', 'magia'];
 const MAX_PERSONAS = 10;
@@ -49,7 +52,7 @@ function doGet(e) {
 function doPost(e) {
   let b;
   try { b = JSON.parse(e.postData.contents); } catch (err) { return json({ ok: false, error: 'mensaje inválido' }); }
-  const admin = ['fase', 'timer', 'etapas', 'revelar', 'quitar', 'reiniciar'];
+  const admin = ['fase', 'timer', 'revelar', 'quitar', 'reiniciar'];
   const esAdmin = b.clave === CLAVE_FACILITADOR;
   if (admin.indexOf(b.accion) >= 0 && !esAdmin) return json({ ok: false, error: 'clave' });
   if (!idValido(b.id) && admin.indexOf(b.accion) < 0) return json({ ok: false, error: 'identificador inválido' });
@@ -59,7 +62,7 @@ function doPost(e) {
   try {
     const est = leerEstado();
     const yo = b.id ? buscarFila('participantes', b.id) : null;
-    const necesitaAsiento = ['nota', 'emocion', 'votar', 'idea', 'pregunta', 'compromiso'];
+    const necesitaAsiento = ['paso', 'hilo', 'nota', 'emocion', 'votar', 'idea', 'pregunta', 'compromiso'];
     if (necesitaAsiento.indexOf(b.accion) >= 0 && !yo) return json({ ok: false, error: 'Súbete al mapa primero.' });
     const enFase = function (lista) { return lista.indexOf(est.fase) >= 0; };
 
@@ -72,33 +75,75 @@ function doPost(e) {
         guardarFila('participantes', b.id, [b.id, nombre, area, yo ? yo.valores[3] : Date.now()]);
         break;
       }
+      case 'paso': {
+        if (!enFase(['crear', 'ordenar'])) return json({ ok: false, error: 'Las tarjetas de pasos se crean y se mueven antes de la curva.' });
+        if (b.op === 'add') {
+          const titulo = texto(b.titulo, 50);
+          if (!titulo) return json({ ok: false, error: 'Ponle nombre al paso.' });
+          const todos = filas('pasos');
+          if (todos.length >= MAX_PASOS) return json({ ok: false, error: 'El tablero ya está lleno.' });
+          if (todos.filter(function (f) { return String(f[1]) === b.id; }).length >= MAX_PASOS_POR_PERSONA) return json({ ok: false, error: 'Llegaste al máximo de ' + MAX_PASOS_POR_PERSONA + ' tarjetas por persona.' });
+          hoja('pasos').appendRow([nuevoId(), b.id, titulo, coord(b.x, TABLERO.ancho - 280), coord(b.y, TABLERO.alto - 120), Date.now()]);
+          break;
+        }
+        const p = buscarFila('pasos', b.pid);
+        if (!p) break;
+        if (b.op === 'mover') {
+          guardarFila('pasos', b.pid, [p.valores[0], p.valores[1], p.valores[2], coord(b.x, TABLERO.ancho - 280), coord(b.y, TABLERO.alto - 120), p.valores[5]]);
+        } else if (b.op === 'titulo') {
+          if (!esAdmin && String(p.valores[1]) !== b.id) return json({ ok: false, error: 'Solo quien creó la tarjeta cambia su nombre.' });
+          const titulo = texto(b.titulo, 50);
+          if (!titulo) return json({ ok: false, error: 'Ponle nombre al paso.' });
+          guardarFila('pasos', b.pid, [p.valores[0], p.valores[1], titulo, p.valores[3], p.valores[4], p.valores[5]]);
+        } else if (b.op === 'del') {
+          if (!esAdmin && String(p.valores[1]) !== b.id) return json({ ok: false, error: 'Solo puedes borrar las tarjetas que creaste.' });
+          const notasIds = filas('notas').filter(function (f) { return String(f[2]) === b.pid; }).map(function (f) { return String(f[0]); });
+          borrarFila('pasos', b.pid);
+          borrarDonde('notas', function (f) { return String(f[2]) === b.pid; });
+          borrarDonde('hilos', function (f) { return String(f[1]) === b.pid || String(f[2]) === b.pid; });
+          borrarDonde('emociones', function (f) { return String(f[2]) === b.pid; });
+          borrarDonde('votos', function (f) { return String(f[2]) === 'n' && notasIds.indexOf(String(f[3])) >= 0; });
+        } else return json({ ok: false, error: 'operación inválida' });
+        break;
+      }
+      case 'hilo': {
+        if (!enFase(['crear', 'ordenar'])) return json({ ok: false, error: 'Los hilos se conectan antes de la curva.' });
+        if (b.op === 'del') { borrarFila('hilos', b.hid); break; }
+        const desde = String(b.desde), hasta = String(b.hasta);
+        if (desde === hasta) return json({ ok: false, error: 'Un paso no se conecta consigo mismo.' });
+        if (!buscarFila('pasos', desde) || !buscarFila('pasos', hasta)) return json({ ok: false, error: 'tarjeta no encontrada' });
+        const hs = filas('hilos');
+        if (hs.length >= MAX_HILOS) return json({ ok: false, error: 'Ya hay demasiados hilos.' });
+        if (hs.some(function (f) { return (String(f[1]) === desde && String(f[2]) === hasta) || (String(f[1]) === hasta && String(f[2]) === desde); })) return json({ ok: false, error: 'Esas tarjetas ya están unidas.' });
+        hoja('hilos').appendRow([nuevoId(), desde, hasta, b.id, Date.now()]);
+        break;
+      }
       case 'nota': {
         if (b.op === 'del') {
           const n = buscarFila('notas', b.nid);
           if (!n) break;
           if (!esAdmin && String(n.valores[1]) !== b.id) return json({ ok: false, error: 'Solo puedes borrar tus notas.' });
-          if (!enFase(['mapa', 'curva', 'votacion'])) return json({ ok: false, error: 'Ya no se pueden borrar notas del mapa.' });
+          if (!enFase(['crear', 'ordenar', 'curva', 'votacion'])) return json({ ok: false, error: 'Ya no se pueden borrar notas del mapa.' });
           borrarFila('notas', b.nid);
           borrarDonde('votos', function (f) { return String(f[3]) === b.nid && String(f[2]) === 'n'; });
           break;
         }
-        if (!enFase(['mapa', 'curva', 'votacion'])) return json({ ok: false, error: 'Las notas se escriben en el paso del mapa.' });
-        const etapa = Math.round(Number(b.etapa));
-        if (!(etapa >= 0 && etapa < est.etapas.length)) return json({ ok: false, error: 'etapa inválida' });
+        if (!enFase(['crear', 'ordenar'])) return json({ ok: false, error: 'Las notas se escriben mientras se arma el mapa.' });
+        if (!buscarFila('pasos', b.paso)) return json({ ok: false, error: 'Esa tarjeta ya no existe.' });
         if (TIPOS.indexOf(b.tipo) < 0) return json({ ok: false, error: 'tipo inválido' });
         const t = texto(b.texto, 140);
         if (!t) return json({ ok: false, error: 'Escribe la nota.' });
         const todas = filas('notas');
-        if (todas.length >= 250) return json({ ok: false, error: 'El mapa está lleno.' });
+        if (todas.length >= 300) return json({ ok: false, error: 'El mapa está lleno.' });
         if (todas.filter(function (f) { return String(f[1]) === b.id; }).length >= 40) return json({ ok: false, error: 'Llegaste al máximo de notas.' });
-        hoja('notas').appendRow([nuevoId(), b.id, etapa, b.tipo, t, Date.now()]);
+        hoja('notas').appendRow([nuevoId(), b.id, String(b.paso), b.tipo, t, Date.now()]);
         break;
       }
       case 'emocion': {
-        if (!enFase(['mapa', 'curva'])) return json({ ok: false, error: 'La curva se califica en su paso.' });
-        const etapa = Math.round(Number(b.etapa)), v = Math.round(Number(b.valor));
-        if (!(etapa >= 0 && etapa < est.etapas.length) || !(v >= 1 && v <= 5)) return json({ ok: false, error: 'valor inválido' });
-        guardarFila('emociones', b.id + '|' + etapa, [b.id + '|' + etapa, b.id, etapa, v]);
+        if (!enFase(['curva'])) return json({ ok: false, error: 'La curva se califica en su paso.' });
+        const v = Math.round(Number(b.valor));
+        if (!buscarFila('pasos', b.paso) || !(v >= 1 && v <= 5)) return json({ ok: false, error: 'valor inválido' });
+        guardarFila('emociones', b.id + '|' + b.paso, [b.id + '|' + b.paso, b.id, String(b.paso), v]);
         break;
       }
       case 'votar': {
@@ -177,14 +222,6 @@ function doPost(e) {
         guardarEstado(est);
         break;
       }
-      case 'etapas': {
-        if (est.fase !== 'bienvenida') return json({ ok: false, error: 'Las etapas solo se editan antes de empezar el mapa.' });
-        const lista = (Array.isArray(b.lista) ? b.lista : []).map(function (x) { return texto(x, 40); }).filter(Boolean).slice(0, 8);
-        if (lista.length < 3) return json({ ok: false, error: 'Se necesitan al menos 3 etapas.' });
-        est.etapas = lista;
-        guardarEstado(est);
-        break;
-      }
       case 'revelar': {
         est.revelar = !!b.valor;
         guardarEstado(est);
@@ -195,7 +232,7 @@ function doPost(e) {
         break;
       }
       case 'reiniciar': {
-        ['notas', 'emociones', 'votos', 'ideas'].forEach(vaciarHoja);
+        ['pasos', 'hilos', 'notas', 'emociones', 'votos', 'ideas'].forEach(vaciarHoja);
         if (b.todo) vaciarHoja('participantes');
         guardarEstado(estadoBase());
         break;
@@ -236,7 +273,7 @@ function calcularGanadoras(est, raw, forzar) {
 
 /* ---------- estado ---------- */
 function estadoBase() {
-  return { fase: 'bienvenida', timerFin: null, etapas: ETAPAS_BASE.slice(), revelar: false, focos: [], compromisos: {} };
+  return { fase: 'bienvenida', timerFin: null, revelar: false, focos: [], compromisos: {} };
 }
 function leerEstado() {
   const f = buscarFila('estado', 'estado');
@@ -244,6 +281,8 @@ function leerEstado() {
   const base = estadoBase();
   if (!e || typeof e !== 'object') return base;
   Object.keys(base).forEach(function (k) { if (e[k] === undefined) e[k] = base[k]; });
+  if (FASES.indexOf(e.fase) < 0) e.fase = 'bienvenida';
+  delete e.etapas;
   return e;
 }
 function guardarEstado(e) { guardarFila('estado', 'estado', ['estado', JSON.stringify(e)]); }
@@ -256,8 +295,10 @@ function leerTodo() {
   const raw = {
     estado: leerEstado(),
     participantes: {},
-    notas: filas('notas').map(function (r) { return [String(r[0]), String(r[1]), Number(r[2]), String(r[3]), String(r[4]), Number(r[5])]; }),
-    emociones: filas('emociones').map(function (r) { return [String(r[1]), Number(r[2]), Number(r[3])]; }),
+    pasos: filas('pasos').map(function (r) { return [String(r[0]), String(r[1]), String(r[2]), Number(r[3]) || 0, Number(r[4]) || 0, Number(r[5])]; }),
+    hilos: filas('hilos').map(function (r) { return [String(r[0]), String(r[1]), String(r[2]), String(r[3])]; }),
+    notas: filas('notas').map(function (r) { return [String(r[0]), String(r[1]), String(r[2]), String(r[3]), String(r[4]), Number(r[5])]; }),
+    emociones: filas('emociones').map(function (r) { return [String(r[1]), String(r[2]), Number(r[3])]; }), // autor, paso, valor
     votos: filas('votos').map(function (r) { return [String(r[1]), String(r[2]), String(r[3]), String(r[4])]; }), // autor, tipo, target, grupo
     ideas: filas('ideas').map(function (r) { return [String(r[0]), String(r[1]), String(r[2]), String(r[3]), Number(r[4])]; })
   };
@@ -278,7 +319,8 @@ function vista(raw, yo) {
     autores[m[0]] = true;
     if (m[0] === yo) mias[m[1]] = m[2];
   });
-  const medias = e.etapas.map(function (_, i) { return cuenta[i] ? Math.round(10 * sumas[i] / cuenta[i]) / 10 : null; });
+  const medias = {};
+  Object.keys(cuenta).forEach(function (k) { medias[k] = Math.round(10 * sumas[k] / cuenta[k]) / 10; });
   const votosN = {}, votosI = {}, miosN = [], miosI = {};
   raw.votos.forEach(function (v) {
     // v = [autor, tipo, target, grupo]
@@ -288,6 +330,8 @@ function vista(raw, yo) {
   return {
     estado: e,
     participantes: raw.participantes,
+    pasos: raw.pasos,
+    hilos: raw.hilos,
     notas: raw.notas,
     ideas: raw.ideas,
     emociones: { medias: e.revelar ? medias : null, respondieron: Object.keys(autores).length, mias: mias },
@@ -340,6 +384,8 @@ function vaciarHoja(k) {
 }
 function invalidar() { CacheService.getScriptCache().remove(CACHE_KEY); }
 
+// Coordenada del tablero: entero dentro de [0, max].
+function coord(v, max) { v = Math.round(Number(v)); return isFinite(v) ? Math.max(0, Math.min(max, v)) : 0; }
 function nuevoId() { return Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36); }
 function idValido(id) { return typeof id === 'string' && /^[a-zA-Z0-9_-]{6,64}$/.test(id); }
 // Evita que un texto que empiece por = + - @ se interprete como fórmula.
