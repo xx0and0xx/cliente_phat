@@ -6,38 +6,38 @@
 <title>Viaje del cliente</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Tablero de papel: fondo crema, tinta oscura, verde azulado para lo que se puede tocar */
-  --papel:#f5efe2;
-  --tinta:#1c2230;
-  --suave:#667085;
-  --tarjeta:#fffdf8;
-  --borde:#e0d5bd;
-  --acento:#0f766e;
-  --acento-o:#0b5a54;
+  --papel:#e4f4ea;
+  --tinta:#2b1f4a;
+  --suave:#5d5675;
+  --tarjeta:#fffdfb;
+  --borde:#d9cfe6;
+  --acento:#543986;
+  --acento-o:#3f2a6a;
   --ambar:#b45309;
   --rojo:#c2362b;
   --verde:#2f855a;
-  --hace:#fff0b3; --hace-b:#e2c95a;
-  --dolor:#ffd9d3; --dolor-b:#e58a7d;
-  --magia:#d6f0d1; --magia-b:#82c47a;
-  --comercial:#2563eb; --servicio:#9333ea; --academico:#0f766e; --otra:#6b7280;
-  --titulo:'Fraunces',Georgia,'Times New Roman',serif;
-  --cuerpo:'Figtree','Segoe UI',system-ui,sans-serif;
+  --hace:#ffdac1; --hace-b:#e8b48a;
+  --dolor:#ffb7b2; --dolor-b:#ff8e98;
+  --magia:#b5ead7; --magia-b:#6fc3a0;
+  --comercial:#543986; --servicio:#bf6fa6; --academico:#2f9e7c; --otra:#6b7280;
+  --titulo:'Nunito','Arial Rounded MT Bold','Nexa',Arial,sans-serif;
+  --cuerpo:'Helvetica Neue',Helvetica,Arial,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background-color:var(--papel);background-image:radial-gradient(#d9cdb2 1px,transparent 1.2px);background-size:22px 22px;color:var(--tinta);font-family:var(--cuerpo);font-size:16px;line-height:1.45}
+body{background-color:var(--papel);position:relative;color:var(--tinta);font-family:var(--cuerpo);font-size:16px;line-height:1.45}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acento);outline-offset:2px}
 h1,h2,h3{font-family:var(--titulo);margin:0;line-height:1.12;letter-spacing:-.005em}
-h1{font-size:clamp(24px,4.4vw,32px);font-weight:700}
-h2{font-size:clamp(21px,4vw,27px);font-weight:700}
-h3{font-size:18px;font-weight:600}
+h1{font-size:clamp(24px,4.4vw,32px);font-weight:900;color:#fff;text-shadow:0 2px 0 #3f2a6a,0 3px 10px #3f2a6a99}
+h2{font-size:clamp(21px,4vw,27px);font-weight:800}
+h3{font-size:18px;font-weight:800}
 p{margin:0}
 .app{max-width:1380px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px 60px;display:flex;flex-direction:column;gap:14px}
 .estrecho{max-width:780px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px}
@@ -53,14 +53,14 @@ p{margin:0}
 .card.fac{border:2px dashed #9a7b3a;background:#fff8e8}
 .card.fac[hidden]{display:none}
 .suave{color:var(--suave);font-size:14px}
-.btn{background:var(--tarjeta);border:1px solid #cdbf9f;border-radius:10px;padding:9px 14px;font-weight:600;font-size:15px;min-height:42px}
+.btn{background:var(--tarjeta);border:1px solid #c9bddd;border-radius:10px;padding:9px 14px;font-weight:600;font-size:15px;min-height:42px}
 .btn:hover:not(:disabled){border-color:var(--acento);color:var(--acento-o)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.pri{background:var(--acento);border-color:var(--acento);color:#fff}
 .btn.pri:hover:not(:disabled){background:var(--acento-o);color:#fff}
 .btn.chico{min-height:32px;padding:3px 10px;font-size:13px}
 .btn.peligro{color:var(--rojo);border-color:#e3b3ad;background:transparent}
-input[type=text],input[type=date],select,textarea{background:#fff;border:1px solid #cdbf9f;border-radius:10px;padding:9px 11px;width:100%;min-height:42px}
+input[type=text],input[type=date],select,textarea{background:#fff;border:1px solid #c9bddd;border-radius:10px;padding:9px 11px;width:100%;min-height:42px}
 textarea{min-height:110px;resize:vertical}
 label{font-size:14px;font-weight:600;color:var(--suave)}
 .aviso{background:#fff3d6;border:1px solid #e2c27a;color:#6b4a0b;border-radius:10px;padding:10px 14px;font-size:14px}
@@ -72,16 +72,16 @@ label{font-size:14px;font-weight:600;color:var(--suave)}
 .pasos{display:flex;gap:6px;align-items:stretch}
 .paso{flex:1;min-width:0;border:1px solid var(--borde);background:var(--tarjeta);border-radius:10px;padding:6px 4px;text-align:center;font-size:11.5px;font-weight:600;color:var(--suave);line-height:1.15;display:flex;flex-direction:column;gap:2px;align-items:center}
 .paso b{font-family:var(--titulo);font-size:15px;color:var(--suave)}
-.paso.hecho{background:#e7efe3;border-color:#b8d3b0}
+.paso.hecho{background:#e6dff3;border-color:#c9bddd}
 .paso.actual{background:var(--acento);border-color:var(--acento);color:#fff}
 .paso.actual b{color:#fff}
 button.paso{cursor:pointer}
 @media (max-width:640px){.paso span{display:none}.paso{padding:6px 2px}}
 .barra-paso{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.tiempo{font-family:var(--titulo);font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:2px 14px}
+.tiempo{font-family:var(--titulo);font-weight:900;font-size:26px;font-variant-numeric:tabular-nums;background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:2px 14px}
 .tiempo.poco{color:var(--ambar);border-color:#e2c27a}
 .tiempo.fin{color:#fff;background:var(--rojo);border-color:var(--rojo)}
-.consigna{background:#e8f3f1;border:1px solid #b5d8d3;border-radius:12px;padding:12px 14px;font-size:16px}
+.consigna{background:#efe9f8;border:1px solid #cbbbe6;border-radius:12px;padding:12px 14px;font-size:16px}
 .consigna b{color:var(--acento-o)}
 
 /* chips y áreas */
@@ -92,7 +92,7 @@ button.paso{cursor:pointer}
 .dot.comercial{background:var(--comercial)}.dot.servicio{background:var(--servicio)}.dot.academico{background:var(--academico)}
 .areas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .areas button{display:flex;align-items:center;gap:8px;border:2px solid var(--borde);background:#fff;border-radius:12px;padding:10px 12px;font-weight:600;min-height:48px;text-align:left}
-.areas button[aria-pressed=true]{border-color:var(--acento);background:#e8f3f1}
+.areas button[aria-pressed=true]{border-color:var(--acento);background:#efe9f8}
 
 /* mapa */
 .info-mapa{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
@@ -103,10 +103,11 @@ button.paso{cursor:pointer}
 .col{flex:0 0 min(84vw,290px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
 @media (min-width:1000px){.col{flex:1 1 0;min-width:196px}}
 .col-h{position:relative;display:flex;gap:10px;align-items:center;min-height:34px}
-.col-h .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acento);color:#fff;font-family:var(--titulo);font-weight:700;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 0 0 4px var(--papel)}
-.col-h::after{content:"";position:absolute;left:34px;right:-14px;top:16px;border-top:2px dashed #b5a47c}
+.col-h .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acento);color:#fff;font-family:var(--titulo);font-weight:700;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 0 0 4px #ffffffcc}
+.col-h::after{content:"";position:absolute;left:34px;right:-14px;top:16px;border-top:3px dotted #7a5a2c}
 .col:last-child .col-h::after{display:none}
-.col-h .nom{font-weight:700;line-height:1.1;position:relative;z-index:1;background:var(--papel);padding:2px 6px 2px 0;border-radius:6px}
+.col:last-child .col-h .num{background:#f2b84b;color:#543986;box-shadow:0 0 0 4px #ffffffcc,0 0 0 7px #f2b84b66}
+.col-h .nom{font-weight:800;font-family:var(--titulo);line-height:1.1;position:relative;z-index:1;background:#fffdfbe6;padding:4px 10px;border-radius:99px;border:1px solid var(--borde)}
 .animo[hidden]{display:none}
 .animo{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;color:#fff;margin-left:auto;position:relative;z-index:1}
 .seccion{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:7px}
@@ -122,7 +123,7 @@ button.paso{cursor:pointer}
 .voto[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
 .forma{display:flex;gap:6px}
 .forma input{min-height:38px;padding:6px 9px;font-size:15px}
-.forma button{flex:none;width:40px;border-radius:10px;border:1px solid #cdbf9f;background:#fff;font-weight:700;font-size:20px;line-height:1}
+.forma button{flex:none;width:40px;border-radius:10px;border:1px solid #c9bddd;background:#fff;font-weight:700;font-size:20px;line-height:1}
 .forma button:hover{border-color:var(--acento)}
 
 /* curva */
@@ -158,12 +159,45 @@ button.paso{cursor:pointer}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:10px;z-index:30;max-width:90vw;font-size:14px}
 .toast[hidden]{display:none}
 .vacio{border:2px dashed var(--borde);border-radius:12px;padding:18px;text-align:center;color:var(--suave)}
+/* selva */
+.selva{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.selva svg{width:100%;height:100%;display:block}
+.logo-t{display:flex;align-items:center;gap:10px}
+.logo-t svg{width:46px;height:auto;flex:none;filter:drop-shadow(0 2px 3px #3f2a6a66)}
+.app{position:relative}
+.tablero{padding-top:8px}
+/* votacion: solo votar, sin escribir */
+.tablero.votando .forma{display:none}
+.tablero.votando .seccion.s-hace,.tablero.votando .seccion.s-magia{opacity:.5}
+.tablero.votando .seccion.s-dolor{border:2px solid var(--dolor-b);box-shadow:0 0 0 4px #ff8e9833}
+.banda-voto{background:#fff;border:2px solid var(--dolor-b);border-radius:12px;padding:10px 14px;font-weight:700}
 </style>
 </head>
 <body>
+<div class="selva" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5ead7"/><stop offset=".55" stop-color="#e2f0cb"/><stop offset="1" stop-color="#ffdac1"/></linearGradient>
+<linearGradient id="solg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffdac1" stop-opacity="0"/></linearGradient>
+<g id="hoja"><path d="M0,0 C28,-34 92,-46 150,0 C92,46 28,34 0,0Z" /><path d="M6,0 C50,-3 100,-3 142,0" fill="none" stroke="#ffffff55" stroke-width="3"/></g>
+</defs>
+<rect width="1440" height="900" fill="url(#cielo)"/>
+<circle cx="1180" cy="170" r="150" fill="url(#solg)"/>
+<path d="M0,640 C160,520 300,560 430,600 C560,640 680,500 840,520 C1000,540 1120,640 1240,590 C1330,555 1390,560 1440,580 L1440,900 L0,900Z" fill="#9fd9bf"/>
+<path d="M0,720 C140,640 280,700 420,690 C600,676 700,610 880,640 C1040,668 1180,730 1300,700 C1370,684 1410,690 1440,700 L1440,900 L0,900Z" fill="#6fc3a0"/>
+<path d="M0,800 C200,750 360,790 560,780 C760,770 900,730 1100,760 C1260,784 1360,800 1440,790 L1440,900 L0,900Z" fill="#3f9a7a"/>
+<g fill="#2f8a6c"><use href="#hoja" transform="translate(-20,300) rotate(-35) scale(1.5)"/><use href="#hoja" transform="translate(-30,420) rotate(-8) scale(1.7)"/><use href="#hoja" transform="translate(-20,560) rotate(20) scale(1.6)"/><use href="#hoja" transform="translate(-30,700) rotate(40) scale(1.6)"/></g>
+<g fill="#247a5d"><use href="#hoja" transform="translate(-10,360) rotate(-20) scale(1.1)"/><use href="#hoja" transform="translate(-10,500) rotate(8) scale(1.2)"/><use href="#hoja" transform="translate(-10,640) rotate(30) scale(1.1)"/></g>
+<g fill="#2f8a6c"><use href="#hoja" transform="translate(1460,300) rotate(215) scale(1.5)"/><use href="#hoja" transform="translate(1470,430) rotate(188) scale(1.7)"/><use href="#hoja" transform="translate(1460,570) rotate(160) scale(1.6)"/><use href="#hoja" transform="translate(1470,710) rotate(140) scale(1.6)"/></g>
+<g fill="#247a5d"><use href="#hoja" transform="translate(1450,370) rotate(200) scale(1.1)"/><use href="#hoja" transform="translate(1450,510) rotate(172) scale(1.2)"/><use href="#hoja" transform="translate(1450,650) rotate(150) scale(1.1)"/></g>
+<g fill="#3f9a7a"><use href="#hoja" transform="translate(120,-10) rotate(75) scale(1.2)"/><use href="#hoja" transform="translate(300,-20) rotate(100) scale(1.3)"/><use href="#hoja" transform="translate(1140,-20) rotate(80) scale(1.3)"/><use href="#hoja" transform="translate(1330,-10) rotate(105) scale(1.2)"/></g>
+<g stroke="#2f8a6c" stroke-width="5" fill="none" stroke-linecap="round"><path d="M200,0 C215,90 185,150 205,240"/><path d="M260,0 C250,60 275,110 262,170"/><path d="M1240,0 C1225,80 1255,140 1238,230"/><path d="M1300,0 C1312,60 1288,120 1302,180"/></g>
+<g fill="#bf6fa6"><circle cx="205" cy="244" r="11"/><circle cx="262" cy="174" r="9"/><circle cx="1238" cy="234" r="11"/><circle cx="1302" cy="184" r="9"/></g>
+<g fill="#ffdac1"><circle cx="205" cy="244" r="4"/><circle cx="262" cy="174" r="3.5"/><circle cx="1238" cy="234" r="4"/><circle cx="1302" cy="184" r="3.5"/></g>
+<g opacity=".55" fill="#543986"><circle cx="90" cy="160" r="5"/><circle cx="1360" cy="120" r="4"/><circle cx="640" cy="60" r="3"/></g>
+</svg></div>
 <div class="app">
   <header class="top">
-    <h1>Viaje del cliente</h1>
+    <div class="logo-t"><svg viewBox="0 0 64 52" aria-hidden="true"><rect x="6" y="22" width="52" height="26" rx="4" fill="#7a4b2a"/><path d="M6,24 C6,8 58,8 58,24Z" fill="#9a6236"/><rect x="6" y="22" width="52" height="5" fill="#f2b84b"/><rect x="28" y="22" width="8" height="14" rx="2" fill="#f2b84b"/><circle cx="32" cy="30" r="2.4" fill="#543986"/><rect x="12" y="22" width="4" height="26" fill="#f2b84b" opacity=".85"/><rect x="48" y="22" width="4" height="26" fill="#f2b84b" opacity=".85"/><g fill="#f2b84b"><circle cx="20" cy="9" r="3"/><circle cx="32" cy="5" r="3.4"/><circle cx="44" cy="9" r="3"/></g></svg><h1>Viaje del cliente</h1></div>
     <div class="fila"><span class="pill" id="p-yo" hidden></span><span class="pill" id="p-conn"><i></i><span>Conectando</span></span></div>
   </header>
   <div class="aviso nueva" id="nueva" hidden>Hay una versión nueva de la página. <button class="btn chico" type="button" id="recargar">Recargar ahora</button></div>
@@ -183,7 +217,7 @@ button.paso{cursor:pointer}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
-const APP_VERSION='2026-12-10.1';
+const APP_VERSION='2026-12-10.2';
 
 /* ===== CONFIGURACIÓN: pega aquí la URL de tu Apps Script (termina en /exec) ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbyjqkpGQXQPFuyPtUo7T2Y-EmilaHyXyFg4CbvKmH-ly1WkeJeT87UdSmEu-lfFJxOo/exec';
@@ -438,7 +472,7 @@ function vistaBienvenida(e){
     v.etapas=el('div',{class:'fila'});
     const nodos=[
       el('div',{class:'card'},el('h2',{text:'Taller de cierre: el viaje del estudiante'}),
-        el('p',{text:'Ya jugamos, resolvimos retos y nos coordinamos. Hoy cerramos mirando algo que nos une a las tres áreas: lo que vive un estudiante desde que oye hablar del programa hasta que decide renovar y recomendarlo.'}),
+        el('p',{text:'Ya jugamos, resolvimos retos y nos coordinamos. Hoy cerramos con una expedición: vamos a cruzar la selva del viaje del estudiante para encontrar el tesoro, que son las mejoras que más valor le darán. Miramos algo que nos une a las tres áreas: lo que vive un estudiante desde que oye hablar del programa hasta que decide renovar y recomendarlo.'}),
         el('div',{class:'consigna'},el('b',{text:'Nuestra persona de ejemplo (ficticia): '}),'Valentina, 27 años, médica general. Trabaja turnos y estudia de noche para entrar a residencia. Quiere un plan claro, no más material.')),
       el('div',{class:'card'},el('h3',{text:'Cómo vamos a trabajar (60 minutos)'}),
         el('ol',{style:'margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px'},
@@ -488,19 +522,20 @@ function vistaMapa(e){
         const enviarNota=()=>{const tx=inp.value.trim();if(!tx) return inp.focus();inp.value='';inp.focus();
           enviar({accion:'nota',op:'add',etapa:i,tipo:t.id,texto:tx}).catch(er=>{inp.value=tx;errEscritura(er);});};
         inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();enviarNota();}});
-        return el('div',{class:'seccion'},el('h3',{text:t.tit}),lista,el('div',{class:'forma'},inp,el('button',{type:'button','aria-label':'Agregar nota: '+t.tit,text:'+',onclick:enviarNota})));
+        return el('div',{class:'seccion s-'+t.id},el('h3',{text:t.tit}),lista,el('div',{class:'forma'},inp,el('button',{type:'button','aria-label':'Agregar nota: '+t.tit,text:'+',onclick:enviarNota})));
       });
       return el('div',{class:'col'},el('div',{class:'col-h'},el('span',{class:'num',text:String(i+1)}),el('span',{class:'nom',text:nom}),badge),secciones);
     });
     return el('div',null,
       el('div',{style:'display:flex;flex-direction:column;gap:10px'},v.consigna,v.info),
-      el('div',{class:'tablero'},cols));
+      v.tablero=el('div',{class:'tablero'},cols));
   });
   const v=S.v;
   // consigna e información
   const votando=e.fase==='votacion';
+  v.tablero.classList.toggle('votando',votando);
   const quedan=VOTOS_DOLOR-S.votos.misN.length;
-  llenar(v.consigna,votando?[el('b',{text:'Momentos de la verdad: '}),'vota por los '+VOTOS_DOLOR+' puntos de dolor (notas rojas) que más hay que resolver. Tus votos son anónimos y puedes quitarlos o cambiarlos.']
+  llenar(v.consigna,votando?[el('b',{text:'Momentos de la verdad: '}),'vota por los '+VOTOS_DOLOR+' puntos de dolor (notas coral, las demás quedan al fondo) que más hay que resolver. Aquí ya no se escribe: solo se vota. Tus votos son anónimos y puedes quitarlos o cambiarlos.']
     :[el('b',{text:'Armemos el mapa: '}),'piensa en Valentina. En cada etapa escribe, desde tu área, lo que hace, dónde se frustra y qué la enamora. Una idea por nota.']);
   const mias=S.notas.filter(n=>n.autor===S.me).length;
   llenar(v.info,
@@ -530,16 +565,16 @@ function curvaSvg(medias,etapas){
   const W=640,H=250,pl=34,pr=16,pt=28,pb=30,n=etapas.length;
   const x=i=>pl+(n===1?.5:i/(n-1))*(W-pl-pr),y=val=>pt+(5-val)/4*(H-pt-pb);
   let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Curva emocional promedio por etapa">';
-  s+='<rect x="'+pl+'" y="'+y(5)+'" width="'+(W-pl-pr)+'" height="'+(y(3.4)-y(5))+'" fill="#d6f0d1" opacity=".55"/>';
-  s+='<rect x="'+pl+'" y="'+y(3.4)+'" width="'+(W-pl-pr)+'" height="'+(y(2.4)-y(3.4))+'" fill="#fff0b3" opacity=".55"/>';
-  s+='<rect x="'+pl+'" y="'+y(2.4)+'" width="'+(W-pl-pr)+'" height="'+(y(1)-y(2.4))+'" fill="#ffd9d3" opacity=".55"/>';
+  s+='<rect x="'+pl+'" y="'+y(5)+'" width="'+(W-pl-pr)+'" height="'+(y(3.4)-y(5))+'" fill="#b5ead7" opacity=".55"/>';
+  s+='<rect x="'+pl+'" y="'+y(3.4)+'" width="'+(W-pl-pr)+'" height="'+(y(2.4)-y(3.4))+'" fill="#ffdac1" opacity=".55"/>';
+  s+='<rect x="'+pl+'" y="'+y(2.4)+'" width="'+(W-pl-pr)+'" height="'+(y(1)-y(2.4))+'" fill="#ffb7b2" opacity=".55"/>';
   for(let g=1;g<=5;g++) s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#c9bb9a" stroke-dasharray="3 4"/><text x="'+(pl-8)+'" y="'+(y(g)+4)+'" text-anchor="end" font-size="12" fill="#667085">'+g+'</text>';
   const pts=medias.map((m,i)=>m==null?null:[x(i),y(m),m]);
   const validos=pts.filter(Boolean);
-  if(validos.length>1) s+='<polyline fill="none" stroke="#1c2230" stroke-width="2.5" stroke-linejoin="round" points="'+validos.map(p=>p[0]+','+p[1]).join(' ')+'"/>';
+  if(validos.length>1) s+='<polyline fill="none" stroke="#2b1f4a" stroke-width="2.5" stroke-linejoin="round" points="'+validos.map(p=>p[0]+','+p[1]).join(' ')+'"/>';
   pts.forEach((p,i)=>{
     s+='<text x="'+x(i)+'" y="'+(H-9)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#667085">'+(i+1)+'</text>';
-    if(p) s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="'+colorAnimo(p[2])+'" stroke="#fff" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(p[1]-14)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2230">'+coma(p[2])+'</text>';
+    if(p) s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="'+colorAnimo(p[2])+'" stroke="#fff" stroke-width="2.5"/><text x="'+p[0]+'" y="'+(p[1]-14)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1f4a">'+coma(p[2])+'</text>';
   });
   return s+'</svg>';
 }
