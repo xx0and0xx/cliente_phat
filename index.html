@@ -171,6 +171,18 @@ button.paso{cursor:pointer}
 .tablero.votando .seccion.s-hace,.tablero.votando .seccion.s-magia{opacity:.5}
 .tablero.votando .seccion.s-dolor{border:2px solid var(--dolor-b);box-shadow:0 0 0 4px #ff8e9833}
 .banda-voto{background:#fff;border:2px solid var(--dolor-b);border-radius:12px;padding:10px 14px;font-weight:700}
+.pasos-voto{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.fichas{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ficha{border:2px dashed var(--dolor-b);border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px;color:var(--suave);background:#fff}
+.ficha.usada{border-style:solid;background:var(--rojo);border-color:var(--rojo);color:#fff}
+.quedan{margin-left:6px;color:var(--rojo)}
+.tarj-voto{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;text-align:left;width:100%;background:var(--dolor);border:2px solid var(--dolor-b);border-radius:12px;padding:12px 14px;font-size:16px;margin-top:8px;min-height:64px}
+.tarj-voto:hover{border-color:var(--rojo)}
+.tarj-voto .tv-t{grid-column:1;font-weight:600}
+.tarj-voto .tv-meta{grid-column:1;font-size:12px;font-weight:700;color:#5b5240;display:flex;gap:6px;align-items:center}
+.tarj-voto .tv-b{grid-column:2;grid-row:1/3;background:#fff;border:2px solid var(--rojo);color:var(--rojo);border-radius:99px;padding:8px 16px;font-weight:800;font-size:15px}
+.tarj-voto.mio{background:#fff;border-color:var(--rojo);box-shadow:0 0 0 4px #c2362b2a}
+.tarj-voto.mio .tv-b{background:var(--rojo);color:#fff}
 </style>
 </head>
 <body>
@@ -217,7 +229,7 @@ button.paso{cursor:pointer}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
-const APP_VERSION='2026-12-10.2';
+const APP_VERSION='2026-12-10.3';
 
 /* ===== CONFIGURACIÓN: pega aquí la URL de tu Apps Script (termina en /exec) ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbyjqkpGQXQPFuyPtUo7T2Y-EmilaHyXyFg4CbvKmH-ly1WkeJeT87UdSmEu-lfFJxOo/exec';
@@ -430,7 +442,8 @@ function render(){
   const e=est();
   switch(e.fase){
     case 'bienvenida':vistaBienvenida(e);break;
-    case 'mapa':case 'votacion':vistaMapa(e);break;
+    case 'mapa':vistaMapa(e);break;
+    case 'votacion':vistaVotacion(e);break;
     case 'curva':vistaCurva(e);break;
     case 'ideas':case 'eleccion':case 'compromisos':vistaRetos(e);break;
     case 'cierre':vistaCierre(e);break;
@@ -558,6 +571,41 @@ function vistaMapa(e){
     if(m==null){b.hidden=true;return;}
     b.hidden=false;b.textContent='Ánimo '+coma(m);b.style.background=colorAnimo(m);
   });
+}
+
+/* ----- votación: pantalla propia, un solo gesto ----- */
+function vistaVotacion(e){
+  montar('votacion|'+e.etapas.join('|'),()=>{
+    const v=S.v;
+    v.fichas=el('div',{class:'fichas'});v.lista=el('div',{class:'cierre-g'});v.sig='';
+    return el('div',{class:'estrecho'},
+      el('div',{class:'card'},el('h2',{text:'Momentos de la verdad'}),
+        el('ol',{class:'pasos-voto'},el('li',null,'Lee los momentos en los que Valentina se frustra.'),el('li',null,el('b',{text:'Toca una tarjeta para votarla'}),'. Tienes '+VOTOS_DOLOR+' votos.'),el('li',null,'Para quitar un voto, vuelve a tocar la tarjeta.')),
+        v.fichas,el('p',{class:'suave',text:'Tus votos son anónimos. Aquí ya no se escribe: solo se vota.'})),
+      v.lista);
+  });
+  const v=S.v;
+  const usados=S.votos.misN.length;
+  llenar(v.fichas,Array.from({length:VOTOS_DOLOR},(_,i)=>el('span',{class:'ficha'+(i<usados?' usada':''),text:i<usados?'Votado':'Libre'})),
+    el('b',{class:'quedan',text:usados>=VOTOS_DOLOR?'Ya usaste tus votos':'Te quedan '+(VOTOS_DOLOR-usados)}));
+  const dolor=S.notas.filter(n=>n.tipo==='dolor').sort((a,b)=>a.etapa-b.etapa||a.ts-b.ts);
+  const sig=dolor.map(n=>n.id+':'+(S.votos.misN.includes(n.id)?'m':'')+(S.owner?(S.votos.n[n.id]||0):'')+':'+usados).join(',');
+  if(sig===v.sig) return;
+  v.sig=sig;
+  if(!dolor.length){llenar(v.lista,el('div',{class:'vacio',text:'Todavía no hay puntos de dolor. Vuelve al paso Mapa y agrega notas en "Se frustra".'}));return;}
+  const grupos=[];
+  e.etapas.forEach((nom,i)=>{
+    const ns=dolor.filter(n=>n.etapa===i);if(!ns.length) return;
+    grupos.push(el('div',{class:'card'},el('h3',{text:(i+1)+'. '+nom}),ns.map(n=>{
+      const mio=S.votos.misN.includes(n.id);
+      return el('button',{class:'tarj-voto'+(mio?' mio':''),type:'button','aria-pressed':String(mio),
+        onclick:()=>enviarSilencioso({accion:'votar',tipo:'n',target:n.id})},
+        el('span',{class:'tv-t',text:n.texto}),
+        el('span',{class:'tv-meta'},el('span',{class:'dot '+areaDe(n.autor)}),AREAS[areaDe(n.autor)]),
+        el('span',{class:'tv-b',text:mio?'Votado':'Votar'+(S.owner?' · '+(S.votos.n[n.id]||0):'')}));
+    })));
+  });
+  llenar(v.lista,grupos);
 }
 
 /* ----- curva emocional ----- */
